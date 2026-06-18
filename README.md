@@ -190,7 +190,7 @@ graph TD
 | Layer | Technology |
 |---|---|
 | Agent framework | Claude Code (Anthropic) |
-| Primary LLM | Claude Sonnet 4.6 / Fable 5 |
+| Primary LLM | Claude Sonnet 4.6 / Opus 4.8 |
 | Telegram bot | Node.js + `@anthropic-ai/sdk` |
 | Semantic search | `sentence-transformers` (paraphrase-multilingual-MiniLM-L12-v2) |
 | Knowledge base | Markdown wiki (184 pages, English only) |

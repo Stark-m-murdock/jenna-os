@@ -31,7 +31,7 @@ flowchart TD
     subgraph AGENTS["Agent Council"]
         JENNA["Jenna\nOrchestrator · Strategist\nResearch · Wiki · Analysis"]
         VEC["Vec\nTech Lead\nCode · Build · Automate"]
-        VERA["VERA\nFinance Lead\nArc Stainless · Cash Flow"]
+        VERA["VERA\nFinance Lead\nFinance · Cash Flow"]
     end
 
     CLI --> JENNA
@@ -145,7 +145,7 @@ graph TD
 
     VEC(["Vec\nTech Lead\nCode · Build · Scripts\nGit · Deploy · Automate"])
 
-    VERA(["VERA\nFinance Lead\nArc Stainless · Costing\nCash Flow · Business Ops"])
+    VERA(["VERA\nFinance Lead\nCosting · Business Ops\nCash Flow · Financial Analysis"])
 
     OWNER -->|"primary interface\nClaude Code CLI + Telegram"| JENNA
     JENNA -->|"technical brief\ncode · build · execute"| VEC
@@ -171,7 +171,7 @@ graph TD
     subgraph KB_VERA["VERA's Domain"]
         VERA
         R1["finance-kb/"]
-        R2["Arc Stainless data"]
+        R2["Business & Finance data"]
     end
 
     style OWNER fill:#1a1a2e,color:#e0e0e0,stroke:#4fc3f7,stroke-width:3px

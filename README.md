@@ -8,7 +8,7 @@
 
 Jenna OS is a personal AI operating system built on Claude Code — not a chatbot, not a tutorial project. It is a production multi-agent system that has been running continuously since early 2026 to manage research, automation, knowledge compounding, and business operations for a solo engineer in Bangkok.
 
-The system runs two entry points (Claude Code CLI + Telegram bot), three specialized agents with distinct roles, a 158-page living wiki with semantic search, an automated ingest pipeline, and ~15 connected MCP tools. Every session adds to knowledge that does not reset.
+The system runs two entry points (Claude Code CLI + Telegram bot), three specialized agents with distinct roles, a 184-page living wiki with semantic search, an automated ingest pipeline, and ~15 connected MCP tools. Every session adds to knowledge that does not reset.
 
 Built and maintained by one person as a real working tool — not a demo.
 
@@ -41,7 +41,7 @@ flowchart TD
 
     subgraph KNOWLEDGE["Knowledge System"]
         RAW["raw/\ndaily-inbox · ideas-inbox\nbook-inbox · content-inbox"]
-        WIKI["wiki/\n158 pages · English only\nindex · log · all domains"]
+        WIKI["wiki/\n184 pages · English only\nindex · log · all domains"]
         SEARCH["wiki_search.py\nSemantic RAG · 277 chunks\nparaphrase-MiniLM"]
     end
 
@@ -52,7 +52,7 @@ flowchart TD
     subgraph AUTOMATION["Automation Layer"]
         N8N["n8n\nlocalhost:5678 · PM2\nmorning ingest · study reminders"]
         HOOK["check-ingest.ps1\nStop hook — detects new raw/ files\n→ creates .ingest-pending flag"]
-        MEM["MEMORY.md index\n~50 persistent fact files"]
+        MEM["MEMORY.md index\n~67 persistent fact files"]
     end
 
     HOOK -->|".ingest-pending flag"| JENNA
@@ -103,7 +103,7 @@ sequenceDiagram
     participant Raw as raw/ folder
     participant Hook as check-ingest.ps1<br/>(Stop Hook)
     participant Jenna as Jenna<br/>(Orchestrator)
-    participant Wiki as wiki/ (158 pages)
+    participant Wiki as wiki/ (184 pages)
     participant RAG as wiki_search.py<br/>(Semantic RAG)
     participant Notion as Notion
 
@@ -156,7 +156,7 @@ graph TD
 
     subgraph KB_JENNA["Jenna's Domain"]
         JENNA
-        J1["wiki/ — 158 pages"]
+        J1["wiki/ — 184 pages"]
         J2["MEMORY.md — 50+ facts"]
         J3["Notion — Task Queue + Reports"]
     end
@@ -193,8 +193,8 @@ graph TD
 | Primary LLM | Claude Sonnet 4.6 / Fable 5 |
 | Telegram bot | Node.js + `@anthropic-ai/sdk` |
 | Semantic search | `sentence-transformers` (paraphrase-multilingual-MiniLM-L12-v2) |
-| Knowledge base | Markdown wiki (158 pages, English only) |
-| Memory persistence | Flat JSON facts + MEMORY.md index |
+| Knowledge base | Markdown wiki (184 pages, English only) |
+| Memory persistence | Flat JSON facts + MEMORY.md index (~67 entries) |
 | Automation / scheduling | n8n (self-hosted, PM2) |
 | Stop hook | PowerShell (`check-ingest.ps1`) |
 | Task orchestration | Notion MCP (Task Queue + Session Reports DB) |
